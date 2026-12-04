@@ -3,13 +3,14 @@
 
 /*
 =============================================================
+crString
 =============================================================
 */
-String::String( void )
+crString::crString( void )
 {
 }
 
-String::~String( void )
+crString::~crString( void )
 {
 }
 
@@ -17,11 +18,11 @@ String::~String( void )
 =============================================================
 =============================================================
 */
-StringsU8::StringsU8( void )
+crStringsU8::crStringsU8( void )
 {
 }
 
-StringsU8::~StringsU8( void )
+crStringsU8::~crStringsU8( void )
 {
 }
 

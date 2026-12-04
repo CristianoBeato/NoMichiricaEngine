@@ -2,11 +2,11 @@
 #pragma once
 
 /// @brief  Basic engine ANSI string
-class String
+class crString
 {
 public:
-    String( void );
-    ~String( void );
+    crString( void );
+    ~crString( void );
 
     inline operator const char*( void ) const { return m_string; }
 
@@ -16,11 +16,11 @@ private:
     const char* m_string;
 };
 
-class StringsU8
+class crStringsU8
 {
 public:
-    StringsU8( void );
-    ~StringsU8( void );
+    crStringsU8( void );
+    ~crStringsU8( void );
 
     inline operator const char8_t*( void ) const { return m_string; }
 
