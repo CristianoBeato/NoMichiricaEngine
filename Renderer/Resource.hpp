@@ -3,7 +3,7 @@
 
 #include <atomic>
 
-class Resource
+class crResource
 {
 public:
     enum State_t : uint8_t
@@ -19,10 +19,10 @@ public:
         CONSTANT = 1,  /// We never release the resource till engine end
     };
 
-    Resource( void ) : m_istances( 0 ), m_flags( 0 )
+    crResource( void ) : m_istances( 0 ), m_flags( 0 )
     {}
 
-    ~Resource( void )
+    ~crResource( void )
     {
         auto current_state = State();
         assert( current_state != INVALID && "Try to destroy unreleased resource!"); 
