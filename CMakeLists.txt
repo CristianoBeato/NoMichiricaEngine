@@ -37,6 +37,9 @@ include_directories( SDL3::Headers )
 ##
 set( CMAKE_POSITION_INDEPENDENT_CODE ON )
 
+## Set engine source core
+include_directories ( ${CMAKE_SOURCE_DIR} )
+
 ##
 ## Common
 ## engine common libraries

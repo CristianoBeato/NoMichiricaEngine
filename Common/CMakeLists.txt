@@ -3,20 +3,21 @@
 ## Common.lib
 
 set( COMMON_SOURCE 
-    ${CMAKE_SOURCE_DIR}/Includes.hpp
-    ${CMAKE_SOURCE_DIR}/Libs.cpp
-    ${CMAKE_SOURCE_DIR}/Libs.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Includes.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Defines.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Libs.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Libs.hpp
     )
 
 set( RENDER_WORLD_SOURCES
-    ${CMAKE_SOURCE_DIR}/Internal/Bounds.cpp
-    ${CMAKE_SOURCE_DIR}/Internal/Bounds.hpp
-    ${CMAKE_SOURCE_DIR}/Internal/Strings.hpp
-    ${CMAKE_SOURCE_DIR}/Internal/Strings.cpp
-    ${CMAKE_SOURCE_DIR}/Internal/Vectors.cpp
-    ${CMAKE_SOURCE_DIR}/Internal/Vectors.hpp
-    ${CMAKE_SOURCE_DIR}/Internal/Matrixes.cpp
-    ${CMAKE_SOURCE_DIR}/Internal/Matrixes.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Bounds.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Bounds.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Strings.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Strings.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Vectors.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Vectors.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Matrixes.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Internal/Matrixes.hpp
     )
 
 set( COMMON_SOURCES_CORE 
