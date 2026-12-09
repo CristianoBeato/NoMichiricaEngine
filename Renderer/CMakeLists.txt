@@ -24,9 +24,29 @@ set( RENDER_WORLD_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/World/RenderWorld.cpp
     )
 
+set( RENDER_VULKAN_SOURCES 
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/CommandBuffer.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/CommandBuffer.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/CommandQueue.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/CommandQueue.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Context.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Context.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Core.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Core.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Device.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Device.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Memory.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Memory.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/SyncsPrimitives.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/SyncsPrimitives.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Utils.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/Vulkan/Utils.hpp
+    )
+
 set( RENDERER_COMMON_SOURCES 
     ${RENDERER_SOURCE}
     ${RENDER_WORLD_SOURCES}
+    ${RENDER_VULKAN_SOURCES}
     )
 
 #set the library souce
