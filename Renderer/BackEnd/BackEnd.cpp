@@ -89,3 +89,17 @@ void crBackEnd::SubmitFrame(void)
     m_renderCommandBuffer->SwapFrame();
     m_renderDone->SwapFrame();
 }
+
+void crBackEnd::Draw(const uint32_t in_indexCount, const uint32_t in_instanceCount, const uint32_t in_firstIndex, const int32_t in_vertexOffset, const uint32_t in_firstInstance, const uint32_t in_materialIndex, const uint32_t in_transformIndex)
+{
+    m_indirecCommandsHead++;   
+}
+
+void crBackEnd::FlushDraw(void)
+{
+    /// Submit current stored command buffers
+    uint32_t numCommands = m_indirecCommandsHead - m_indirecCommandsTail;
+    VkDeviceSize commnadsOffset = m_indirecCommandsTail * DRAW_COMMAND_SIZE;
+    vkCmdDrawIndexedIndirect( *m_renderCommandBuffer, *m_indirecDrawBuffer, commnadsOffset, numCommands, DRAW_COMMAND_SIZE );
+    m_indirecCommandsTail = m_indirecCommandsHead;
+}
