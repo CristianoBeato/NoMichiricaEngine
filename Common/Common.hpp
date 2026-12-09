@@ -3,6 +3,13 @@
 
 #include <cstdarg>
 
+enum
+{
+    ERROR_RENDERER = 3,
+    ERROR_RENDERER_VULKAN,
+    ERROR_SOUND
+};
+
 class crCommon
 {
 public:
@@ -43,13 +50,18 @@ public:
     /// @brief Global Debug ouput printing
     /// @param in_string input base string
     /// @param input variables 
-    inline static void DPrintf( const char *in_string, ...);
+    static inline void DPrintf( const char *in_string, ...);
+
+    /// @brief Global non critical error faut output printing. 
+    /// @param in_string 
+    /// @param  
+    static inline void Warning( const char *in_string, ...);
 
     /// @brief Global output Error message
     /// @param in_code error code number
     /// @param in_string input base string
     /// @param input variables 
-    inline static void Error( const int in_code, const char *in_string, ...);
+    static inline void Error( const int in_code, const char *in_string, ...);
 };
 
 void crCommon::Printf( const char *in_string, ... )
