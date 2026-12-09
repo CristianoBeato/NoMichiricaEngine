@@ -29,6 +29,8 @@ private:
     VkDevice    m_device;
 };
 
+typedef crVkFence* crVkFencep;
+
 /// @brief GPU -> GPU Work Signal.
 ///
 /// A semaphore signals to the GPU that a task
@@ -37,6 +39,7 @@ private:
 class crVkSemaphore
 {
 public:
+    virtual void                    SwapFrame( void );
     virtual VkSemaphore*            Pointer( void ) const { return nullptr; }
     virtual VkSemaphore             Semaphore( void ) const { return nullptr; }
     virtual VkSemaphoreSubmitInfo   SubmitInfo( void ) { return {}; }
@@ -67,7 +70,7 @@ public:
 
     /// @brief Swap current semaphore to the nex 
     /// @param  
-    inline void         SwapFrame( void ) { m_frameID = ( m_frameID + 1 ) % m_frameCount; }
+    virtual void         SwapFrame( void ) { m_frameID = ( m_frameID + 1 ) % m_frameCount; }
 
     virtual VkSemaphore*            Pointer( void ) const override { return const_cast<VkSemaphore*>( &m_semaphores[m_frameID] ); }
     virtual VkSemaphoreSubmitInfo   SubmitInfo( void ) override;
@@ -98,7 +101,7 @@ public:
     void                            Destroy( void );
     void                            Signal( const uint64_t in_value ) const;
     VkResult                        Wait( const uint64_t in_value, const uint64_t in_timeout = UINT64_MAX ) const;
-    inline void                     SwapFrame( void ) { m_timeline.fetch_add( 1 ); }
+    virtual void                    SwapFrame( void ) { m_timeline.fetch_add( 1 ); }
     inline uint64_t                 Timeline( void ) const { return m_timeline.load(); }
     virtual VkSemaphore*            Pointer( void ) const override { return const_cast<VkSemaphore*>( &m_semaphore ); }
     virtual VkSemaphoreSubmitInfo   SubmitInfo( void ) override;

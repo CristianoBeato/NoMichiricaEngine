@@ -1,4 +1,4 @@
 
 #pragma once
 
-extern crString VulkanErrorString( VkResult errorCode );
+extern const char* VulkanErrorString( VkResult errorCode );
