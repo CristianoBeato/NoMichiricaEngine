@@ -132,6 +132,19 @@ bool crTextureResouce::Create(const TextureType_t in_type, const dimensions_t in
     return true;
 }
 
+void crTextureResouce::Destroy(void)
+{
+}
+
+bool crTextureResouce::Allocate(const crMemoryPoolp in_bufferPool)
+{
+    return false;
+}
+
+void crTextureResouce::Release(void)
+{
+}
+
 void crTextureResouce::SetState(const crCommandBufferp in_commandBuffer, const state_t in_state)
 {
     /// no changes available

@@ -1,7 +1,8 @@
 
 #pragma once
 
-
+// triple buffered rendering TODO: use a CVAR
+inline constexpr uint32_t MAX_SMP_FRAMES = 3;
 
 class crRenderEntity
 {
@@ -122,6 +123,13 @@ public:
 
 };
 
+struct vid_mode_t
+{
+    uint32_t width = 0;
+    uint32_t height = 0;
+    uint32_t numBuffers = 0;
+};
+
 class crRenderer
 {
 public:
@@ -143,6 +151,8 @@ public:
     /// @brief Wait for render thread end register render commands, before init a new
     /// game frame
     virtual void EndFrame( void ) = 0;
+
+    virtual vid_mode_t  CurrentMode( void ) const = 0;
 
     // Factory methods (retornam ponteiros para as interfaces globais)
     virtual crLight*        CreateLight( ) = 0;
